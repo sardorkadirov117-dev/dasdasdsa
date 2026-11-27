@@ -1,0 +1,1346 @@
+<!doctype html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phyto Kids — Shveytsariyadan tabiiy bolalar yechimlari</title>
+    <meta name="description" content="Bolalarimiz uchun maxsus yaratilgan tabiiy yechimlar. Tabiiy o'tlar va mikroelementlar asosidagi keng ko'lamli mahsulotlar." />
+    <meta property="og:title" content="Phyto Kids — Shveytsariyadan tabiiy bolalar yechimlari" />
+    <meta property="og:description" content="Bolalarimiz uchun maxsus yaratilgan tabiiy yechimlar." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green-brand: #3a7d44;
+            --orange: #ffa500;
+            --soft-yellow: #f4d03f;
+            --digest-green: #228b22;
+            --relaxation-blue: #2c5ba9;
+            --indigo: #4b0082;
+            --medmark-blue: #1a2a6c;
+            --swiss-blue: #00a8ff;
+            --light-bg: #fdfdfd;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Nunito', sans-serif;
+            margin: 0;
+            background: var(--light-bg);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ======= Прогресс-бар прокрутки ======= */
+        #scroll-progress {
+            position: fixed; top: 0; left: 0; height: 5px; width: 0;
+            background: linear-gradient(90deg, var(--green-brand), var(--orange), var(--soft-yellow));
+            z-index: 1001; border-radius: 3px;
+        }
+
+        /* ======= Навигация ======= */
+        .topbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: #fff; box-shadow: 0 2px 14px rgba(0,0,0,.08);
+            display: flex; align-items: center; gap: 24px;
+            padding: 12px 24px;
+            flex-wrap: wrap;
+        }
+        .topbar-logo { font-weight: 900; font-size: 1.4rem; text-decoration: none; }
+        .phyto-green { color: var(--green-brand); }
+        .k { color: #ff69b4; } .i { color: #ffa500; } .d { color: #00bfff; } .s { color: #32cd32; }
+        .nav-links { display: flex; gap: 10px; margin-left: auto; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+        .nav-links a, .nav-links button.nav-btn {
+            text-decoration: none; color: #fff; font-weight: 800; font-size: .92rem;
+            background: var(--green-brand); padding: 8px 16px; border-radius: 50px;
+            transition: .3s; display: inline-flex; align-items: center; white-space: nowrap; border: none; cursor: pointer;
+        }
+        .nav-links a:hover, .nav-links button.nav-btn:hover {
+            background: #2f6b36; transform: translateY(-2px);
+            box-shadow: 0 5px 14px rgba(58,125,68,.3);
+        }
+        .nav-links a.nav-order { background: var(--orange); color: #fff; }
+        .nav-links a.nav-order:hover {
+            background: #e69500; transform: translateY(-2px);
+            box-shadow: 0 5px 14px rgba(255,165,0,.35);
+        }
+
+        /* ======= Переключатель языков ======= */
+        .lang-switch {
+            display: inline-flex; gap: 3px; background: #eef4ee;
+            border-radius: 50px; padding: 3px; margin-right: 4px;
+        }
+        .lang-btn {
+            border: none; background: transparent; font-family: inherit;
+            font-weight: 800; font-size: .8rem; padding: 7px 14px; border-radius: 50px;
+            cursor: pointer; color: #5a7a5a; transition: .25s; line-height: 1;
+        }
+        .lang-btn.active { background: var(--green-brand); color: #fff; }
+        .lang-btn:hover:not(.active) { background: #dcebdc; }
+
+        @media (max-width: 520px) {
+            .topbar { padding: 10px 14px; gap: 8px; justify-content: center; }
+            .topbar-logo { font-size: 1.2rem; width: 100%; text-align: center; }
+            .nav-links { margin-left: 0; width: 100%; justify-content: center; gap: 6px; }
+            .nav-links a, .nav-links button.nav-btn { font-size: .76rem; padding: 6px 11px; }
+            .lang-btn { padding: 6px 11px; font-size: .74rem; }
+        }
+
+        section, .container { scroll-margin-top: 90px; }
+
+        /* ======= Шапка / герой ======= */
+        header {
+            background: #fff; text-align: center;
+            padding: 70px 20px 46px; border-bottom: 2px solid #f0f0f0;
+        }
+        .logo-box { font-size: 3.6rem; font-weight: 900; margin-bottom: 14px; display: inline-block; }
+        .logo-box span { display: inline-block; }
+        .logo-box .l1 { animation: letterWave 3.2s ease-in-out infinite; }
+        .logo-box .l2 { animation: letterWave 3.2s ease-in-out infinite; animation-delay: -.12s; }
+        .logo-box .l3 { animation: letterWave 3.2s ease-in-out infinite; animation-delay: -.24s; }
+        .logo-box .l4 { animation: letterWave 3.2s ease-in-out infinite; animation-delay: -.36s; }
+        .logo-box .l5 { animation: letterWave 3.2s ease-in-out infinite; animation-delay: -.48s; }
+        @keyframes letterWave {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-7px); }
+        }
+        .header-desc {
+            font-size: 1.15rem; color: #444; max-width: 800px; margin: 0 auto;
+            font-weight: 600; line-height: 1.7;
+        }
+        .hero-pills { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 22px; }
+        .hero-pill {
+            background: #fff; border: 2px solid #eef1ee; border-radius: 50px;
+            padding: 8px 20px; font-weight: 800; font-size: .95rem; color: #444;
+            opacity: 0; transform: translateY(24px) scale(.85);
+            transition: .7s cubic-bezier(.22,.61,.36,1);
+        }
+        .hero-pill.revealed { opacity: 1; transform: none; }
+        .hero-pill:nth-child(1) { border-color: var(--green-brand); color: var(--green-brand); }
+        .hero-pill:nth-child(2) { border-color: var(--relaxation-blue); color: var(--relaxation-blue); }
+        .hero-pill:nth-child(3) { border-color: var(--orange); color: var(--orange); }
+
+        .wave { display: block; width: 100%; height: 90px; margin-top: -1px; overflow: hidden; }
+
+        .ticker { overflow: hidden; background: #fff; border-top: 1px solid #f0f0f0; padding: 11px 0; }
+        .ticker-track {
+            display: inline-flex; align-items: center; gap: 38px; white-space: nowrap;
+            animation: tickerMove 26s linear infinite;
+        }
+        @keyframes tickerMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        .ticker-track span.tk {
+            font-weight: 800; color: #3f3f3f; font-size: .98rem;
+            background: linear-gradient(180deg, #fff, #f7f9f7); padding: 6px 18px; border-radius: 30px;
+            box-shadow: inset 0 -2px 0 rgba(0,0,0,.04);
+        }
+        .ticker-track span.sep { color: var(--orange); }
+
+        /* ======= Блок «Nega Phyto Kids?» ======= */
+        #about { padding: 54px 20px; background: #f7faf7; text-align: center; }
+        .about-title { font-size: 1.9rem; font-weight: 900; color: var(--medmark-blue); margin-bottom: 6px; }
+        .about-sub { color: #666; font-weight: 600; margin-bottom: 26px; }
+        .mini-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px; max-width: 1050px; margin: 0 auto;
+        }
+        .mini-card {
+            background: #fff; border-radius: 24px; padding: 24px 18px; border: 2px solid #eef1ee;
+            text-align: center; transition: .7s cubic-bezier(.22,.61,.36,1); opacity: 0;
+            transform: translateY(40px) scale(.92) rotateX(8deg);
+        }
+        .mini-card.revealed { opacity: 1; transform: none; }
+        .mini-card:hover { transform: translateY(-6px) scale(1.02); }
+        .mini-emoji { font-size: 2.3rem; display: block; margin: 0 auto 8px; animation: floaty 3.4s ease-in-out infinite; }
+        @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        .mini-title { font-weight: 900; font-size: 1.12rem; margin: 0 0 6px; }
+        .mini-text { font-size: .88rem; color: #555; line-height: 1.55; }
+        .mini-card.mc1 { border-color: var(--digest-green); } .mini-card.mc1 .mini-title { color: var(--digest-green); }
+        .mini-card.mc2 { border-color: var(--relaxation-blue); } .mini-card.mc2 .mini-title { color: var(--relaxation-blue); }
+        .mini-card.mc3 { border-color: var(--orange); } .mini-card.mc3 .mini-title { color: var(--orange); }
+
+        .decor-img { width: 100%; max-width: 900px; display: block; margin: 24px auto; border-radius: 22px; }
+
+        /* ======= Карточки товаров ======= */
+        .container {
+            max-width: 1200px; margin: 0 auto; padding: 34px 20px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px;
+        }
+        .card {
+            background: #fff; border-radius: 35px; padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,.05); border: 1px solid #eee;
+            display: flex; flex-direction: column;
+            transition: .8s cubic-bezier(.22,.61,.36,1), box-shadow .5s;
+        }
+        .js .card {
+            opacity: 0;
+            transform: translateY(60px) scale(.92) rotate(-1.5deg);
+            filter: blur(4px);
+        }
+        .js .card.revealed {
+            opacity: 1; transform: none; filter: blur(0);
+        }
+        .card.revealed:hover { transform: translateY(-8px) scale(1.008); box-shadow: 0 22px 55px rgba(0,0,0,.13); }
+
+        .img-wrap {
+            align-self: center; border-radius: 26px; width: 200px; height: 230px;
+            background: linear-gradient(160deg, var(--g1), var(--g2));
+            display: grid; place-items: center; margin-bottom: 18px; position: relative;
+            box-shadow: 0 8px 22px rgba(0,0,0,.08);
+        }
+        .card-img { width: 100%; height: 230px; object-fit: contain; z-index: 2; }
+        .fallback-emoji {
+            font-size: 82px; z-index: 1; opacity: 0; transform: scale(0);
+            transition: .45s cubic-bezier(.34,1.56,.64,1); filter: drop-shadow(0 6px 14px rgba(0,0,0,.18));
+        }
+        .img-wrap.no-img .fallback-emoji { opacity: 1; transform: scale(1) rotate(-6deg); }
+        .img-wrap::after {
+            content: ""; position: absolute; inset: 0; border-radius: 26px; pointer-events: none;
+            background: radial-gradient(circle at 28% 18%, rgba(255,255,255,.55), transparent 45%);
+        }
+
+        .badge {
+            align-self: flex-start; padding: 6px 18px; border-radius: 50px; font-size: .85rem;
+            font-weight: 800; text-transform: uppercase; margin-bottom: 15px; color: #fff;
+            position: relative; overflow: hidden;
+        }
+        .badge::after {
+            content: ""; position: absolute; top: 0; left: -60%; width: 50%; height: 100%;
+            background: linear-gradient(105deg, transparent, rgba(255,255,255,.75), transparent);
+            transform: skewX(-18deg); animation: shine 3.4s linear infinite;
+        }
+        @keyframes shine { 0%, 55% { left: -60%; } 75%, 100% { left: 120%; } }
+        .card-title { font-size: 1.7rem; font-weight: 900; margin: 0; }
+        .card-headline { font-weight: 800; font-size: 1.1rem; margin-bottom: 20px; display: block; }
+        .info-section { margin-bottom: 20px; flex-grow: 1; }
+        .info-title {
+            font-size: .9rem; font-weight: 900; text-transform: uppercase; color: #aaa;
+            margin-bottom: 8px; display: block; border-bottom: 1px solid #f0f0f0; padding-bottom: 3px;
+        }
+        .benefit-list { margin: 0 0 20px 0; padding-left: 20px; font-size: .9rem; color: #444; list-style-type: disc; }
+        .benefit-list li { margin: 0 0 5px 0; }
+        .ingredients-box {
+            font-size: .85rem; background: #f8fbf8; padding: 18px; border-radius: 25px;
+            margin-bottom: 15px; color: #555; border: 1px solid #edf2ed;
+        }
+        .dosage-box {
+            font-size: .85rem; background: #fff9e6; padding: 15px; border-radius: 20px;
+            border: 1px dashed #ffe082; margin-top: auto; line-height: 1.55;
+        }
+        .price-box {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 25px; padding-top: 20px; border-top: 1px solid #eee;
+        }
+        .price { font-size: 1.5rem; font-weight: 900; color: #222; }
+        .stock { font-size: .74rem; color: var(--green-brand); font-weight: 800; display: block; margin-top: 3px; }
+        .stock::before { content: "●"; font-size: .6rem; margin-right: 5px; color: var(--green-brand); }
+        .buy-btn {
+            background: var(--green-brand); color: #fff; padding: 12px 28px; border-radius: 50px;
+            text-decoration: none; font-weight: 800; font-size: 1rem; cursor: pointer; border: none;
+            transition: .3s; position: relative; overflow: hidden;
+        }
+        .buy-btn::after {
+            content: ""; position: absolute; top: 0; left: -70%; width: 45%; height: 100%;
+            background: rgba(255,255,255,.35); transform: skewX(-15deg); transition: left .5s;
+        }
+        .buy-btn:hover::after { left: 120%; }
+        .buy-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(58,125,68,.32); }
+        .buy-btn:active { transform: translateY(0) scale(.97); }
+
+        /* ======= ОТЗЫВЫ И РЕЙТИНГИ ======= */
+        .reviews-section {
+            max-width: 1100px; margin: 60px auto; padding: 50px 30px;
+            background: #ffffff; border-radius: 40px; box-shadow: 0 15px 50px rgba(0,0,0,0.06);
+            border: 1px solid #edf2ed;
+        }
+        .reviews-header { text-align: center; margin-bottom: 40px; }
+        .reviews-badge {
+            display: inline-block; background: #eef4ee; color: var(--green-brand);
+            padding: 6px 20px; border-radius: 50px; font-weight: 800; font-size: 0.85rem;
+            text-transform: uppercase; margin-bottom: 10px; letter-spacing: 1px;
+        }
+        .reviews-title { font-size: 2.1rem; font-weight: 900; color: var(--medmark-blue); margin-bottom: 8px; }
+        .reviews-sub { color: #666; font-weight: 600; font-size: 1rem; }
+
+        .rating-overview {
+            display: flex; align-items: center; justify-content: center; gap: 12px;
+            margin-top: 18px; background: #f8fbf8; padding: 14px 28px; border-radius: 50px;
+            display: inline-flex; border: 1px solid #e2efe2;
+        }
+        .stars-display { color: #ffa500; font-size: 1.2rem; letter-spacing: 2px; }
+        .rating-score { font-weight: 900; font-size: 1.2rem; color: #222; }
+        .rating-count { font-size: 0.85rem; color: #777; font-weight: 700; }
+
+        .reviews-grid {
+            display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px; align-items: start;
+        }
+        @media (max-width: 850px) {
+            .reviews-grid { grid-template-columns: 1fr; gap: 30px; }
+            .reviews-section { padding: 30px 16px; margin: 30px 12px; }
+        }
+
+        .review-form-box {
+            background: #f7faf7; border-radius: 30px; padding: 28px; border: 2px solid #e2efe2;
+        }
+        .form-title { font-weight: 900; font-size: 1.2rem; color: var(--medmark-blue); margin-bottom: 18px; }
+        .form-group { margin-bottom: 16px; }
+        .form-label { display: block; font-size: 0.82rem; font-weight: 800; text-transform: uppercase; color: #555; margin-bottom: 6px; }
+        .form-input, .form-select, .form-textarea {
+            width: 100%; padding: 12px 18px; border-radius: 18px; border: 1px solid #d5e5d5;
+            background: #fff; font-family: inherit; font-size: 0.95rem; font-weight: 600; color: #333;
+            outline: none; transition: 0.3s;
+        }
+        .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--green-brand); box-shadow: 0 0 0 3px rgba(58,125,68,0.15); }
+        .form-textarea { resize: vertical; min-height: 100px; }
+
+        .star-rating-picker { display: flex; gap: 6px; cursor: pointer; font-size: 1.6rem; color: #ddd; }
+        .star-rating-picker span.active { color: #ffa500; }
+
+        .submit-review-btn {
+            background: var(--green-brand); color: #fff; width: 100%; padding: 13px; border-radius: 50px;
+            font-weight: 800; font-size: 1rem; border: none; cursor: pointer; transition: 0.3s;
+            box-shadow: 0 6px 20px rgba(58,125,68,0.3); margin-top: 6px;
+        }
+        .submit-review-btn:hover { background: #2f6b36; transform: translateY(-2px); }
+
+        .reviews-list { display: flex; flex-direction: column; gap: 16px; max-height: 520px; overflow-y: auto; padding-right: 4px; }
+        .review-card {
+            background: #fff; border: 1px solid #eee; border-radius: 24px; padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03); transition: 0.3s;
+        }
+        .review-card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,0.06); }
+        .review-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+        .reviewer-name { font-weight: 900; font-size: 1.05rem; color: #222; }
+        .review-product-tag {
+            font-size: 0.75rem; font-weight: 800; background: #eef4ee; color: var(--green-brand);
+            padding: 3px 10px; border-radius: 20px; display: inline-block;
+        }
+        .review-date { font-size: 0.75rem; color: #999; font-weight: 700; }
+        .delete-review-btn { margin-top: 10px; background: none; border: 1px solid #e0a0a0; color: #c0392b; border-radius: 8px; padding: 4px 12px; font-family: inherit; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
+        .delete-review-btn:hover { background: #fdecea; }
+        .review-comment { font-size: 0.93rem; color: #444; line-height: 1.5; margin-top: 8px; font-weight: 600; }
+
+        .no-reviews-msg {
+            text-align: center; padding: 40px; color: #888; font-weight: 700; font-size: 0.95rem;
+            background: #fcfcfc; border-radius: 24px; border: 2px dashed #eee;
+        }
+
+        /* ======= Модальное окно ======= */
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,.78); backdrop-filter: blur(5px); z-index: 1000;
+            justify-content: center; align-items: center; opacity: 0; transition: opacity .35s;
+        }
+        .modal-overlay.open { opacity: 1; }
+        .modal-content {
+            background: white; padding: 30px; border-radius: 35px; text-align: center;
+            width: 90%; max-width: 400px; transform: scale(.75) translateY(30px);
+            transition: transform .45s cubic-bezier(.34,1.5,.5,1);
+        }
+        .modal-overlay.open .modal-content { transform: scale(1) translateY(0); }
+        .modal-title { font-weight: 900; font-size: 1.3rem; color: var(--medmark-blue); margin-bottom: 4px; }
+        .modal-sub { font-size: .85rem; color: #666; margin-bottom: 16px; font-weight: 600; }
+        
+        .bot-promo-link {
+            display: block;
+            background: linear-gradient(135deg, #0088cc, #00bfff);
+            color: #fff;
+            padding: 15px;
+            margin-bottom: 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            text-align: left;
+            box-shadow: 0 6px 20px rgba(0,136,204,0.3);
+            border: 1px solid rgba(255,255,255,0.4);
+            transition: .3s;
+        }
+        .bot-promo-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,136,204,0.4);
+        }
+        .bot-badge {
+            font-size: 10px; font-weight: 900; background: #ffaa00; color: #111;
+            padding: 2px 8px; border-radius: 20px; display: inline-block;
+            margin-bottom: 6px; text-transform: uppercase;
+        }
+        .bot-title { font-weight: 900; font-size: 1.05rem; margin-bottom: 3px; display: flex; align-items: center; gap: 6px; }
+        .bot-desc { font-size: 0.8rem; opacity: 0.95; line-height: 1.4; }
+
+        .phone-link {
+            display: block; background: #f4f9f4; color: var(--green-brand); padding: 13px;
+            margin: 8px 0; border-radius: 18px; text-decoration: none; font-weight: 800; font-size: 1.15rem;
+            transition: .3s; border: 1px solid #e2efe2;
+        }
+        .phone-link:hover { transform: translateX(4px); background: #eaf5ea; box-shadow: 0 4px 12px rgba(58,125,68,.18); }
+        .close-btn {
+            margin-top: 15px; background: none; border: none; color: #999; cursor: pointer;
+            font-weight: 700; font-size: 1rem; padding: 8px 24px; border-radius: 30px;
+        }
+        .close-btn:hover { background: #f2f2f2; }
+
+        /* ======= Футер ======= */
+        footer {
+            text-align: center; padding: 60px 20px; background: #f0f4f8; margin-top: 60px;
+            border-radius: 60px 60px 0 0; border-top: 1px solid #e6ecf2;
+        }
+        .footer-brand { font-weight: 900; font-size: 1.6rem; color: var(--medmark-blue); margin-bottom: 10px; }
+        .footer-links { margin-bottom: 15px; }
+        .footer-link { display: inline-block; color: var(--swiss-blue); text-decoration: none; font-weight: 800; margin: 0 15px; font-size: 1.1rem; }
+        .footer-link:hover { text-decoration: underline; }
+        .insta-link { color: #e4405f; }
+        .bot-links { margin-bottom: 15px; }
+        .bot-link { display: inline-block; margin: 5px 12px; color: #0088cc; text-decoration: none; font-weight: 700; font-size: 1rem; background: #fff; padding: 6px 16px; border-radius: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .swiss-tag {
+            color: var(--medmark-blue); font-weight: 900; text-transform: uppercase;
+            letter-spacing: 2px; margin-top: 20px; font-size: 1rem;
+        }
+        .copyright { font-size: .8rem; color: #9aa; margin-top: 18px; }
+
+        #to-top {
+            position: fixed; right: 24px; bottom: 28px; width: 52px; height: 52px; border-radius: 50%;
+            background: var(--green-brand); color: #fff; font-size: 1.4rem; border: none; cursor: pointer;
+            z-index: 90; opacity: 0; pointer-events: none; transition: .35s;
+            box-shadow: 0 8px 18px rgba(58,125,68,.3);
+        }
+        #to-top:hover { transform: translateY(-3px) scale(1.06); }
+        #to-top.show { opacity: 1; pointer-events: auto; }
+
+        @media (max-width: 520px) {
+            .container { grid-template-columns: 1fr; padding: 20px 12px; gap: 20px; }
+            .card { padding: 22px 16px; border-radius: 24px; }
+            .card-title { font-size: 1.35rem; }
+            .card-headline { font-size: .95rem; }
+            .img-wrap { width: 160px; height: 190px; }
+            .card-img { height: 190px; }
+            .price { font-size: 1.25rem; }
+            .buy-btn { padding: 10px 18px; font-size: .88rem; }
+            header { padding-top: 110px; }
+            .logo-box { font-size: 2.6rem; }
+            .header-desc { font-size: 1rem; }
+            .hero-pill { font-size: .82rem; padding: 6px 14px; }
+            .about-title { font-size: 1.5rem; }
+            .mini-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ticker-track, .badge::after, .buy-btn::after, .logo-box span, .mini-emoji { animation: none; }
+            .js .card { opacity: 1; transform: none; }
+            .hero-pill { opacity: 1; transform: none; }
+            .mini-card { opacity: 1; transform: none; }
+        }
+    </style>
+</head>
+<body>
+<div id="scroll-progress"></div>
+
+<nav class="topbar">
+    <a href="#home" class="topbar-logo"><span class="phyto-green">Phyto</span> <span class="k">K</span><span class="i">i</span><span class="d">d</span><span class="s">s</span></a>
+    <div class="nav-links">
+        <div class="lang-switch">
+            <button type="button" id="lang-uz" class="lang-btn active" onclick="setLang('uz')">UZ</button>
+            <button type="button" id="lang-ru" class="lang-btn" onclick="setLang('ru')">RU</button>
+        </div>
+        <a href="#about" data-i18n="nav-about">Nega biz?</a>
+        <a href="#products" data-i18n="nav-products">Mahsulotlar</a>
+        <a href="#partners" data-i18n="nav-partners">Hamkor saytlar</a>
+        <a href="#reviews" data-i18n="nav-reviews">Sharhlar</a>
+        <a href="#contact" class="nav-order" onclick="openModal()" data-i18n="nav-order">Buyurtma berish</a>
+    </div>
+</nav>
+
+<header id="home">
+    <h1 class="logo-box">
+        <span class="phyto-green l1">Phyto</span><span class="k l2">K</span><span class="i l3">i</span><span class="d l4">d</span><span class="s l5">s</span>
+    </h1>
+    <p class="header-desc" data-i18n="header-desc">
+        Bolalarimiz uchun maxsus yaratilgan tabiiy yechimlar.<br>
+        Tabiiy o'tlar va mikroelementlar asosidagi keng ko'lamli yechimlar to'plami.
+    </p>
+    <div class="hero-pills">
+        <span class="hero-pill" data-i18n="pill-1">🌿 100% tabiiy tarkib</span>
+        <span class="hero-pill" data-i18n="pill-2">🏆 Shveytsariya sifati</span>
+        <span class="hero-pill" data-i18n="pill-3">🛡️ Bolalar uchun xavfsiz</span>
+    </div>
+</header>
+
+<svg class="wave" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+        <linearGradient id="waveGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#57a86a"/>
+            <stop offset="1" stop-color="#3a7d44"/>
+        </linearGradient>
+    </defs>
+    <path d="M0,72 C140,86 300,58 470,40 640,70 810,46 980,30 1150,62 1200,66 L1200,100 L0,100 Z" fill="url(#waveGrad)" opacity="0.95"></path>
+</svg>
+
+<div class="ticker">
+    <div class="ticker-track" id="ticker-track">
+        <span class="tk" data-i18n="tk-1">100% tabiiy tarkib</span><span class="sep">✦</span>
+        <span class="tk" data-i18n="tk-2">Shveytsariyada ishlab chiqarilgan</span><span class="sep">✦</span>
+        <span class="tk" data-i18n="tk-3">Bolalar salomatligi uchun</span><span class="sep">✦</span>
+        <span class="tk" data-i18n="tk-4">Tabiiy o'tlar va mikroelementlar</span><span class="sep">✦</span>
+        <span class="tk" data-i18n="tk-5">5 mahsulot — 5 ta yechim</span><span class="sep">✦</span>
+    </div>
+</div>
+
+<section id="about">
+    <h2 class="about-title" data-i18n="about-title">Nega aynan Phyto Kids?</h2>
+    <p class="about-sub" data-i18n="about-sub">Farzandlaringiz uchun tabiiy va xavfsiz tanlov</p>
+    <div class="mini-grid">
+        <div class="mini-card mc1">
+            <span class="mini-emoji">🌿</span>
+            <h3 class="mini-title" data-i18n="card1-title">Tabiiy tarkib</h3>
+            <p class="mini-text" data-i18n="card1-text">Har bir mahsulot tabiiy o'simlik ekstraktlari va mikroelementlar asosida ehtiyotkorlik bilan tayyorlangan.</p>
+        </div>
+        <div class="mini-card mc2">
+            <span class="mini-emoji">🏆</span>
+            <h3 class="mini-title" data-i18n="card2-title">Shveytsariya sifati</h3>
+            <p class="mini-text" data-i18n="card2-text">Mashhur MedMark brendi ostida Shveytsariya standartlari asosida ishlab chiqarilgan mahsulotlar.</p>
+        </div>
+        <div class="mini-card mc3">
+            <span class="mini-emoji">🛡️</span>
+            <h3 class="mini-title" data-i18n="card3-title">Bolalar uchun xavfsiz</h3>
+            <p class="mini-text" data-i18n="card3-text">Yoshga mos dozalash jadvali bilan bolalar salomatligi uchun sinchiklab tanlangan tarkib.</p>
+        </div>
+    </div>
+</section>
+
+<img src="6.png" class="decor-img" alt="PhytoKids banneri" onerror="this.style.display='none'">
+
+<div class="container" id="products">
+    <!-- 1. Immunité Boost -->
+    <div class="card">
+        <div class="img-wrap" style="--g1:#ffa500;--g2:#ffd98a;">
+            <img src="1.png" class="card-img" alt="Immunité Boost" onerror="imgMissing(this)">
+            <span class="fallback-emoji">🍐</span>
+        </div>
+        <span class="badge" style="background: var(--orange);" data-i18n="prod1-badge">Nok ta'mi</span>
+        <h2 class="card-title" style="color: var(--orange);">Immunité Boost</h2>
+        <span class="card-headline" style="color: var(--orange);" data-i18n="prod1-head">KUCHLI IMMUNITET</span>
+        <div class="info-section">
+            <span class="info-title" data-i18n="lbl-benefits">Foydasi:</span>
+            <ul class="benefit-list" data-i18n-list="prod1-benefits">
+                <li>Bolaning immunitet tizimini mustahkamlashga;</li>
+                <li>Modda almashinuvi uchun zarur mikroelementlar va vitaminlar bilan ta'minlashga;</li>
+                <li>Organizmni oksidlovchi stressdan himoya qilishga;</li>
+                <li>Hujayra bo'linishi jarayonini qo'llab-quvvatlashga;</li>
+                <li>Charchoq va holsizlikni kamaytirishga.</li>
+            </ul>
+            <span class="info-title" data-i18n="lbl-ingredients">Tarkibi:</span>
+            <div class="ingredients-box" data-i18n="prod1-ing">
+                Tozalangan suv, agava siropi, organik aserola ekstrakti (17% S vitamini), organik reyshi ekstrakti (30% polisaxaridlar), S vitamini, rux glukonati.
+            </div>
+        </div>
+        <div class="dosage-box" data-i18n-html="prod1-dosage">
+            <strong>Qo'llash:</strong><br>
+            • 3 yoshgacha: shifokor tavsiyasiga ko'ra.<br>
+            • 3–5 yosh: 1 choy qoshiqdan kuniga 1–2 marta.<br>
+            • 5 yoshdan boshlab: 2 choy qoshiqdan kuniga 1–2 marta.
+        </div>
+        <div class="price-box">
+            <span><span class="price" data-target="168000">168 000 so'm</span><span class="stock" data-i18n="stock-txt">Omborda mavjud</span></span>
+            <button onclick="openModal()" class="buy-btn" data-i18n="btn-order">Buyurtma berish</button>
+        </div>
+    </div>
+
+    <!-- 2. Croissance Plus -->
+    <div class="card">
+        <div class="img-wrap" style="--g1:#f4d03f;--g2:#fbe9a0;">
+            <img src="2.png" class="card-img" alt="Croissance Plus" onerror="imgMissing(this)">
+            <span class="fallback-emoji">🍊</span>
+        </div>
+        <span class="badge" style="background: var(--soft-yellow); color: #333;" data-i18n="prod2-badge">Apelsin ta'mi</span>
+        <h2 class="card-title" style="color: var(--soft-yellow);">Croissance Plus</h2>
+        <span class="card-headline" style="color: var(--soft-yellow);" data-i18n="prod2-head">BALAND O'SSIN</span>
+        <div class="info-section">
+            <span class="info-title" data-i18n="lbl-benefits">Foydasi:</span>
+            <ul class="benefit-list" data-i18n-list="prod2-benefits">
+                <li>Bolaning sog'lom o'sishi va rivojlanishiga;</li>
+                <li>Oziq moddalari yetishmovchiligining oldini olishga;</li>
+                <li>Ko'rish qobiliyatini yaxshilash, soch va terini mustahkamlashga;</li>
+                <li>Asab, immunitet va yurak tizimlarini qo'llab-quvvatlashga;</li>
+                <li>Normal psixologik holatni saqlashga.</li>
+            </ul>
+            <span class="info-title" data-i18n="lbl-ingredients">Tarkibi:</span>
+            <div class="ingredients-box" data-i18n="prod2-ing">
+                Sabzi, ismaloq, lavlagi va kress-salad ekstraktlari; apelsin va o'rik konsentrati. Vitaminlar: A, B1–B12, C, D3, E. Minerallar: temir, magniy, mis, rux va boshqalar.
+            </div>
+        </div>
+        <div class="dosage-box" data-i18n-html="prod2-dosage">
+            <strong>Qo'llash:</strong><br>
+            • 3 yoshgacha: shifokor tavsiyasiga ko'ra.<br>
+            • 3–5 yosh: 1 choy qoshiqdan kuniga 1–2 marta.<br>
+            • 5 yoshdan boshlab: 2 choy qoshiqdan kuniga 1–2 marta.
+        </div>
+        <div class="price-box">
+            <span><span class="price" data-target="168000">168 000 so'm</span><span class="stock" data-i18n="stock-txt">Omborda mavjud</span></span>
+            <button onclick="openModal()" class="buy-btn" data-i18n="btn-order">Buyurtma berish</button>
+        </div>
+    </div>
+
+    <!-- 3. Easy Digest -->
+    <div class="card">
+        <div class="img-wrap" style="--g1:#228b22;--g2:#86d686;">
+            <img src="3.png" class="card-img" alt="Easy Digest" onerror="imgMissing(this)">
+            <span class="fallback-emoji">🍏</span>
+        </div>
+        <span class="badge" style="background: var(--digest-green);" data-i18n="prod3-badge">Olma ta'mi</span>
+        <h2 class="card-title" style="color: var(--digest-green);">Easy Digest</h2>
+        <span class="card-headline" style="color: var(--digest-green);" data-i18n="prod3-head">YENGIL HAZM</span>
+        <div class="info-section">
+            <span class="info-title" data-i18n="lbl-benefits">Foydasi:</span>
+            <ul class="benefit-list" data-i18n-list="prod3-benefits">
+                <li>Me'yoriy ovqat hazm bo'lishini qo'llab-quvvatlashga;</li>
+                <li>Qorin dam bo'lishi va noqulaylikni kamaytirishga;</li>
+                <li>Ichak faoliyatini me'yorlashtirishga;</li>
+                <li>Ovqat hazm qilish fermentlari ajralishini rag'batlantirishga.</li>
+            </ul>
+            <span class="info-title" data-i18n="lbl-ingredients">Tarkibi:</span>
+            <div class="ingredients-box" data-i18n="prod3-ing">
+                Suv, agava siropi, kaliy fosfati. Ekstraktlar: anis, melissa, zira, fenhel va moychechak. Tabiiy olma xushbo'y moddasi.
+            </div>
+        </div>
+        <div class="dosage-box" data-i18n-html="prod3-dosage">
+            <strong>Qo'llash:</strong><br>
+            • 3 yoshgacha: shifokor tavsiyasiga ko'ra.<br>
+            • 3–5 yosh: 1 choy qoshiqdan kuniga 2 marta.<br>
+            • 5 yoshdan boshlab: 2 choy qoshiqdan kuniga 2 marta.
+        </div>
+        <div class="price-box">
+            <span><span class="price" data-target="168000">168 000 so'm</span><span class="stock" data-i18n="stock-txt">Omborda mavjud</span></span>
+            <button onclick="openModal()" class="buy-btn" data-i18n="btn-order">Buyurtma berish</button>
+        </div>
+    </div>
+
+    <!-- 4. Relaxation -->
+    <div class="card">
+        <div class="img-wrap" style="--g1:#2c5ba9;--g2:#9fc7ef;">
+            <img src="4.png" class="card-img" alt="Relaxation" onerror="imgMissing(this)">
+            <span class="fallback-emoji">🍇</span>
+        </div>
+        <span class="badge" style="background: var(--relaxation-blue);" data-i18n="prod4-badge">Qora smorodina ta'mi</span>
+        <h2 class="card-title" style="color: var(--relaxation-blue);">Relaxation</h2>
+        <span class="card-headline" style="color: var(--relaxation-blue);" data-i18n="prod4-head">TINCH VA XOTIRJAM BOLA</span>
+        <div class="info-section">
+            <span class="info-title" data-i18n="lbl-benefits">Foydasi:</span>
+            <ul class="benefit-list" data-i18n-list="prod4-benefits">
+                <li>Qo'zg'algan va xavotirlangan bolalarni tinchlantirishga;</li>
+                <li>Sog'lom psixologik faollikni qo'llab-quvvatlashga;</li>
+                <li>Asab tizimining normal ishlashiga;</li>
+                <li>Gormonal funksiyalarni me'yorlashtirishga;</li>
+                <li>Charchoq va toliqishni kamaytirishga.</li>
+            </ul>
+            <span class="info-title" data-i18n="lbl-ingredients">Tarkibi:</span>
+            <div class="ingredients-box" data-i18n="prod4-ing">
+                Suv, agava siropi, qora smorodina sharbati. Ekstraktlar: xmel, melissa, passiflora, apelsin guli va moychechak. Magniy, B6 vitamini.
+            </div>
+        </div>
+        <div class="dosage-box" data-i18n-html="prod4-dosage">
+            <strong>Qo'llash:</strong><br>
+            • 3 yoshgacha: shifokor tavsiyasiga ko'ra.<br>
+            • 3–5 yosh: 1 choy qoshiqdan kuniga 1–2 marta.<br>
+            • 5 yoshdan boshlab: 2 choy qoshiqdan kuniga 1–2 marta.
+        </div>
+        <div class="price-box">
+            <span><span class="price" data-target="168000">168 000 so'm</span><span class="stock" data-i18n="stock-txt">Omborda mavjud</span></span>
+            <button onclick="openModal()" class="buy-btn" data-i18n="btn-order">Buyurtma berish</button>
+        </div>
+    </div>
+
+    <!-- 5. Sommeil Paisible -->
+    <div class="card">
+        <div class="img-wrap" style="--g1:#4b0082;--g2:#9c6fd6;">
+            <img src="5.png" class="card-img" alt="Sommeil Paisible" onerror="imgMissing(this)">
+            <span class="fallback-emoji">🌙</span>
+        </div>
+        <span class="badge" style="background: var(--indigo);" data-i18n="prod5-badge">Olma ta'mi</span>
+        <h2 class="card-title" style="color: var(--indigo);">Sommeil Paisible</h2>
+        <span class="card-headline" style="color: var(--indigo);" data-i18n="prod5-head">MUSTAHKAM UYQU</span>
+        <div class="info-section">
+            <span class="info-title" data-i18n="lbl-benefits">Foydasi:</span>
+            <ul class="benefit-list" data-i18n-list="prod5-benefits">
+                <li>Tabiiy uyquga ketish va uyquni mustahkamlashga;</li>
+                <li>Tungi uyg'onishlar sonini kamaytirishga;</li>
+                <li>Qo'zg'alishni pasaytirish va tanani bo'shashtirishga;</li>
+                <li>Asab tizimining muvozanatli ishlashiga;</li>
+                <li>Gormonal funksiyalarni me'yorlashtirishga.</li>
+            </ul>
+            <span class="info-title" data-i18n="lbl-ingredients">Tarkibi:</span>
+            <div class="ingredients-box" data-i18n="prod5-ing">
+                Suv, agava siropi, magniy glukonati. Ekstraktlar: melissa, jo'ka guli; L-triptofan, B6 vitamini.
+            </div>
+        </div>
+        <div class="dosage-box" data-i18n-html="prod5-dosage">
+            <strong>Qo'llash:</strong><br>
+            • 3 yoshgacha: shifokor tavsiyasiga ko'ra.<br>
+            • 3–5 yosh: uyqudan oldin 1–2 choy qoshiq.<br>
+            • 5 yoshdan boshlab: uyqudan oldin 2–4 choy qoshiq.
+        </div>
+        <div class="price-box">
+            <span><span class="price" data-target="168000">168 000 so'm</span><span class="stock" data-i18n="stock-txt">Omborda mavjud</span></span>
+            <button onclick="openModal()" class="buy-btn" data-i18n="btn-order">Buyurtma berish</button>
+        </div>
+    </div>
+</div>
+
+<img src="7.png" class="decor-img" alt="PhytoKids banneri" onerror="this.style.display='none'">
+
+<!-- HAMKOR SAYTLAR -->
+<section id="partners" style="padding: 70px 20px; background: linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%); border-top: 3px solid #e2e8f0; border-bottom: 3px solid #e2e8f0; margin-top: 40px;">
+    <div style="max-width: 1100px; margin: 0 auto; text-align: center;">
+        <span style="display: inline-block; background: #e0f2fe; color: #0284c7; padding: 6px 20px; border-radius: 50px; font-weight: 800; font-size: 0.88rem; text-transform: uppercase; margin-bottom: 12px; letter-spacing: 1.5px; box-shadow: 0 4px 12px rgba(2,132,199,0.15);" data-i18n="part-badge">Tavsiya etamiz</span>
+        <h2 style="font-size: 2.3rem; font-weight: 900; color: #1a2a6c; margin-bottom: 12px;" data-i18n="part-title">Bizning boshqa hamkor saytlarimiz</h2>
+        <p style="color: #64748b; font-weight: 600; font-size: 1.08rem; margin-bottom: 45px; max-width: 700px; margin-left: auto; margin-right: auto; line-height: 1.6;" data-i18n="part-sub">
+            Oila va farzandlar salomatligi uchun Shveytsariya texnologiyalari asosida yaratilgan maxsus brendlarimiz bilan tanishing:
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 32px; align-items: stretch;">
+            <!-- Lactil.uz -->
+            <div style="background: #fff; border-radius: 38px; padding: 38px; box-shadow: 0 15px 45px rgba(255,105,180,0.15); border: 2px solid #ffd1dc; display: flex; flex-direction: column; text-align: left; position: relative; overflow: hidden; transition: all 0.4s;" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='translateY(0)'">
+                <div style="display: flex; align-items: center; gap: 18px; margin-bottom: 22px;">
+                    <div style="width: 70px; height: 70px; border-radius: 22px; background: linear-gradient(135deg, #ff69b4, #ff1493); display: grid; place-items: center; font-size: 34px; box-shadow: 0 10px 25px rgba(255,20,147,0.4);">🌸</div>
+                    <div>
+                        <span style="font-size: 0.78rem; font-weight: 800; color: #ff1493; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 3px;" data-i18n="lactil-tag">Emizikli onalar uchun</span>
+                        <h3 style="font-size: 1.75rem; font-weight: 900; color: #1e293b; margin: 0;">Lactil.uz</h3>
+                    </div>
+                </div>
+                <p style="color: #475569; font-size: 0.98rem; line-height: 1.65; margin-bottom: 28px; flex-grow: 1;" data-i18n="lactil-desc">
+                    Ona sutini ko'paytirish va laktatsiyani tabiiy rag'batlantirish uchun maxsus Shveytsariya formulasi. Tabiiy va xavfsiz yechim.
+                </p>
+                <div>
+                    <a href="https://lactil.uz/" target="_blank" style="display: flex; align-items: center; justify-content: center; gap: 12px; background: linear-gradient(135deg, #ff69b4, #ff1493); color: #fff; padding: 15px 30px; border-radius: 50px; font-weight: 800; font-size: 1.02rem; text-decoration: none; box-shadow: 0 8px 25px rgba(255,20,147,0.4);">
+                        <span data-i18n="lactil-btn">Lactil.uz saytiga o'tish</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Antimetil.uz -->
+            <div style="background: #fff; border-radius: 38px; padding: 38px; box-shadow: 0 15px 45px rgba(34,139,34,0.15); border: 2px solid #bbf7d0; display: flex; flex-direction: column; text-align: left; position: relative; overflow: hidden; transition: all 0.4s;" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='translateY(0)'">
+                <div style="display: flex; align-items: center; gap: 18px; margin-bottom: 22px;">
+                    <div style="width: 70px; height: 70px; border-radius: 22px; background: linear-gradient(135deg, #228b22, #32cd32); display: grid; place-items: center; font-size: 34px; box-shadow: 0 10px 25px rgba(34,139,34,0.4);">🌿</div>
+                    <div>
+                        <span style="font-size: 0.78rem; font-weight: 800; color: #228b22; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 3px;" data-i18n="anti-tag">Hazm va ko'ngil aynishi uchun</span>
+                        <h3 style="font-size: 1.75rem; font-weight: 900; color: #1e293b; margin: 0;">Antimetil.uz</h3>
+                    </div>
+                </div>
+                <p style="color: #475569; font-size: 0.98rem; line-height: 1.65; margin-bottom: 28px; flex-grow: 1;" data-i18n="anti-desc">
+                    Zanjabil asosidagi tabiiy preparat. Homiladorlik paytida ko'ngil aynishi, safar paytidagi bezovtalik va og'ir hazm uchun mukammal yechim.
+                </p>
+                <div>
+                    <a href="https://antimetil.uz/" target="_blank" style="display: flex; align-items: center; justify-content: center; gap: 12px; background: linear-gradient(135deg, #228b22, #32cd32); color: #fff; padding: 15px 30px; border-radius: 50px; font-weight: 800; font-size: 1.02rem; text-decoration: none; box-shadow: 0 8px 25px rgba(34,139,34,0.4);">
+                        <span data-i18n="anti-btn">Antimetil.uz saytiga o'tish</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ОТЗЫВЫ И РЕЙТИНГИ -->
+<section id="reviews" class="reviews-section">
+    <div class="reviews-header">
+        <span class="reviews-badge" id="rev-badge" data-i18n="rev-badge">Sharhlar va Reytinglar</span>
+        <h2 class="reviews-title" id="rev-main-title" data-i18n="rev-main-title">Foydalanuvchilar fikri</h2>
+        <p class="reviews-sub" id="rev-main-sub" data-i18n="rev-main-sub">Mahsulotlarimizdan foydalangan ota-onalar o'z taassurotlarini qoldiradilar</p>
+        
+        <div class="rating-overview">
+            <span class="stars-display" id="avg-stars">★★★★★</span>
+            <span class="rating-score" id="avg-score">5.0</span>
+            <span class="rating-count" id="avg-count">(0 ta sharh)</span>
+        </div>
+    </div>
+
+    <div class="reviews-grid">
+        <!-- Форма добавления отзыва -->
+        <div class="review-form-box">
+            <h3 class="form-title" id="form-title-txt" data-i18n="form-title">O'z sharhingizni qoldiring</h3>
+            <form id="review-form" onsubmit="submitReview(event)">
+                <div class="form-group">
+                    <label class="form-label" id="lbl-name" data-i18n="lbl-name">Ismingiz</label>
+                    <input type="text" id="rev-name" class="form-input" required placeholder="Masalan: Malika Rahimova" data-i18n-ph="ph-name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" id="lbl-product" data-i18n="lbl-product">Mahsulotni tanlang</label>
+                    <select id="rev-product" class="form-select">
+                        <option value="Immunité Boost">Immunité Boost</option>
+                        <option value="Croissance Plus">Croissance Plus</option>
+                        <option value="Easy Digest">Easy Digest</option>
+                        <option value="Relaxation">Relaxation</option>
+                        <option value="Sommeil Paisible">Sommeil Paisible</option>
+                        <option value="Phyto Kids (Umumiy)" data-i18n="opt-general">Phyto Kids (Umumiy)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" id="lbl-rating" data-i18n="lbl-rating">Bahoingiz</label>
+                    <div class="star-rating-picker" id="star-picker">
+                        <span onclick="setRating(1)" onmouseover="hoverRating(1)" onmouseout="resetHover()">★</span>
+                        <span onclick="setRating(2)" onmouseover="hoverRating(2)" onmouseout="resetHover()">★</span>
+                        <span onclick="setRating(3)" onmouseover="hoverRating(3)" onmouseout="resetHover()">★</span>
+                        <span onclick="setRating(4)" onmouseover="hoverRating(4)" onmouseout="resetHover()">★</span>
+                        <span onclick="setRating(5)" onmouseover="hoverRating(5)" onmouseout="resetHover()">★</span>
+                    </div>
+                    <input type="hidden" id="rev-rating-val" value="5">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" id="lbl-comment" data-i18n="lbl-comment">Fikr va taassurotlaringiz</label>
+                    <textarea id="rev-comment" class="form-textarea" required placeholder="Farzandingizga qanday ta'sir qildi, yozib qoldiring..." data-i18n-ph="ph-comment"></textarea>
+                </div>
+                <button type="submit" class="submit-review-btn" id="submit-btn-txt" data-i18n="submit-btn">Sharh qoldirish</button>
+            </form>
+        </div>
+
+        <!-- Список отзывов -->
+        <div>
+            <div id="reviews-container" class="reviews-list">
+                <!-- Динамически добавляемые отзывы -->
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Модальное окно -->
+<div id="contact-modal" class="modal-overlay">
+    <div class="modal-content">
+        <h3 class="modal-title" data-i18n="modal-title">Buyurtma berish va Dorixona topish</h3>
+        <p class="modal-sub" data-i18n="modal-sub">Eng yaqin dorixonani toping yoki operatorlarga qo'ng'iroq qiling:</p>
+        
+        <a href="https://t.me/arzonaptekabot" target="_blank" class="bot-promo-link">
+            <span class="bot-badge" data-i18n="bot-badge">ENG TEZKOR USUL ⚡</span>
+            <div class="bot-title" data-i18n="bot-title">💊 100+ ta dorixonadan topish (Telegram bot)</div>
+            <div class="bot-desc" data-i18n="bot-desc">Botda 'Phyto Kids' deb yozing va eng yaqin dorixonani bir soniyada toping!</div>
+        </a>
+
+        <div style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: #aaa; margin: 10px 0 6px 0; text-align: left;" data-i18n="modal-call">Yoki operatorlarga qo'ng'iroq qiling:</div>
+
+        <a href="tel:+998977241272" class="phone-link">+998 97 724 12 72</a>
+        <a href="tel:+998900074884" class="phone-link">+998 90 007 48 84</a>
+        <a href="tel:+998909504555" class="phone-link">+998 90 950 45 55</a>
+        <button onclick="closeModal()" class="close-btn" data-i18n="close-btn">Yopish</button>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-brand">MedMark Uzbekistan</div>
+    <div class="footer-links">
+        <a href="http://www.medmark.uz" target="_blank" class="footer-link">www.medmark.uz</a>
+        <a href="https://www.instagram.com/phytokids.uz" target="_blank" class="footer-link insta-link">Instagram</a>
+    </div>
+    <div class="bot-links">
+        <a href="https://t.me/arzonapteka_bot" target="_blank" class="bot-link">@arzonapteka_bot</a>
+    </div>
+    <div class="swiss-tag" data-i18n="swiss-tag">Shveytsariyada ishlab chiqarilgan</div>
+    <div class="copyright" data-i18n="copyright">© 2026 MedMark Uzbekistan. Barcha huquqlar himoyalangan.</div>
+</footer>
+
+<button id="to-top" aria-label="Yuqoriga" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+    document.body.className += ' js';
+    function imgMissing(img) {
+        img.style.display = 'none';
+        var w = img.closest('.img-wrap');
+        if (w) w.classList.add('no-img');
+    }
+    (function () {
+        var t = document.getElementById('ticker-track');
+        if (t) t.innerHTML += t.innerHTML;
+    })();
+
+    var bar = document.getElementById('scroll-progress');
+    var toTop = document.getElementById('to-top');
+    window.addEventListener('scroll', function () {
+        var h = document.documentElement;
+        var max = h.scrollHeight - h.clientHeight;
+        bar.style.width = (h.scrollTop / max * 100) + '%';
+        if (h.scrollTop > 500) toTop.classList.add('show'); else toTop.classList.remove('show');
+    }, { passive: true });
+    bar.style.width = '0%';
+
+    var revealItems = document.querySelectorAll('.card, .mini-card, .hero-pill');
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+            if (e.isIntersecting) {
+                e.target.classList.add('revealed');
+                io.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.08 });
+    revealItems.forEach(function (el) { io.observe(el); });
+
+    function openModal() {
+        var m = document.getElementById('contact-modal');
+        m.style.display = 'flex';
+        void m.offsetHeight;
+        m.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+        var m = document.getElementById('contact-modal');
+        m.classList.remove('open');
+        document.body.style.overflow = '';
+        setTimeout(function () { m.style.display = 'none'; }, 350);
+    }
+    document.addEventListener('click', function (e) {
+        var m = document.getElementById('contact-modal');
+        if (e.target === m) closeModal();
+    });
+
+    let currentLang = 'uz';
+
+    const translations = {
+        uz: {
+            "nav-about": "Nega biz?",
+            "nav-products": "Mahsulotlar",
+            "nav-partners": "Hamkor saytlar",
+            "nav-reviews": "Sharhlar",
+            "nav-order": "Buyurtma berish",
+            "header-desc": "Bolalarimiz uchun maxsus yaratilgan tabiiy yechimlar.<br>Tabiiy o'tlar va mikroelementlar asosidagi keng ko'lamli yechimlar to'plami.",
+            "pill-1": "🌿 100% tabiiy tarkib",
+            "pill-2": "🏆 Shveytsariya sifati",
+            "pill-3": "🛡️ Bolalar uchun xavfsiz",
+            "tk-1": "100% tabiiy tarkib",
+            "tk-2": "Shveytsariyada ishlab chiqarilgan",
+            "tk-3": "Bolalar salomatligi uchun",
+            "tk-4": "Tabiiy o'tlar va mikroelementlar",
+            "tk-5": "5 mahsulot — 5 ta yechim",
+            "about-title": "Nega aynan Phyto Kids?",
+            "about-sub": "Farzandlaringiz uchun tabiiy va xavfsiz tanlov",
+            "card1-title": "Tabiiy tarkib",
+            "card1-text": "Har bir mahsulot tabiiy o'simlik ekstraktlari va mikroelementlar asosida ehtiyotkorlik bilan tayyorlangan.",
+            "card2-title": "Shveytsariya sifati",
+            "card2-text": "Mashhur MedMark brendi ostida Shveytsariya standartlari asosida ishlab chiqarilgan mahsulotlar.",
+            "card3-title": "Bolalar uchun xavfsiz",
+            "card3-text": "Yoshga mos dozalash jadvali bilan bolalar salomatligi uchun sinchiklab tanlangan tarkib.",
+            
+            "prod1-badge": "Nok ta'mi",
+            "prod1-head": "KUCHLI IMMUNITET",
+            "prod2-badge": "Apelsin ta'mi",
+            "prod2-head": "BALAND O'SSIN",
+            "prod3-badge": "Olma ta'mi",
+            "prod3-head": "YENGIL HAZM",
+            "prod4-badge": "Qora smorodina ta'mi",
+            "prod4-head": "TINCH VA XOTIRJAM BOLA",
+            "prod5-badge": "Olma ta'mi",
+            "prod5-head": "MUSTAHKAM UYQU",
+
+            "lbl-benefits": "Foydasi:",
+            "lbl-ingredients": "Tarkibi:",
+            "stock-txt": "Omborda mavjud",
+            "btn-order": "Buyurtma berish",
+
+            "prod1-benefits": [
+                "Bolaning immunitet tizimini mustahkamlashga;",
+                "Modda almashinuvi uchun zarur mikroelementlar va vitaminlar bilan ta'minlashga;",
+                "Organizmni oksidlovchi stressdan himoya qilishga;",
+                "Hujayra bo'linishi jarayonini qo'llab-quvvatlashga;",
+                "Charchoq va holsizlikni kamaytirishga."
+            ],
+            "prod1-ing": "Tozalangan suv, agava siropi, organik aserola ekstrakti (17% S vitamini), organik reyshi ekstrakti (30% polisaxaridlar), S vitamini, rux glukonati.",
+            "prod1-dosage": "<strong>Qo'llash:</strong><br>• 3 yoshgacha: shifokor tavsiyasiga ko'ra.<br>• 3–5 yosh: 1 choy qoshiqdan kuniga 1–2 marta.<br>• 5 yoshdan boshlab: 2 choy qoshiqdan kuniga 1–2 marta.",
+
+            "prod2-benefits": [
+                "Bolaning sog'lom o'sishi va rivojlanishiga;",
+                "Oziq moddalari yetishmovchiligining oldini olishga;",
+                "Ko'rish qobiliyatini yaxshilash, soch va terini mustahkamlashga;",
+                "Asab, immunitet va yurak tizimlarini qo'llab-quvvatlashga;",
+                "Normal psixologik holatni saqlashga."
+            ],
+            "prod2-ing": "Sabzi, ismaloq, lavlagi va kress-salad ekstraktlari; apelsin va o'rik konsentrati. Vitaminlar: A, B1–B12, C, D3, E. Minerallar: temir, magniy, mis, rux va boshqalar.",
+            "prod2-dosage": "<strong>Qo'llash:</strong><br>• 3 yoshgacha: shifokor tavsiyasiga ko'ra.<br>• 3–5 yosh: 1 choy qoshiqdan kuniga 1–2 marta.<br>• 5 yoshdan boshlab: 2 choy qoshiqdan kuniga 1–2 marta.",
+
+            "prod3-benefits": [
+                "Me'yoriy ovqat hazm bo'lishini qo'llab-quvvatlashga;",
+                "Qorin dam bo'lishi va noqulaylikni kamaytirishga;",
+                "Ichak faoliyatini me'yorlashtirishga;",
+                "Ovqat hazm qilish fermentlari ajralishini rag'batlantirishga."
+            ],
+            "prod3-ing": "Suv, agava siropi, kaliy fosfati. Ekstraktlar: anis, melissa, zira, fenhel va moychechak. Tabiiy olma xushbo'y moddasi.",
+            "prod3-dosage": "<strong>Qo'llash:</strong><br>• 3 yoshgacha: shifokor tavsiyasiga ko'ra.<br>• 3–5 yosh: 1 choy qoshiqdan kuniga 2 marta.<br>• 5 yoshdan boshlab: 2 choy qoshiqdan kuniga 2 marta.",
+
+            "prod4-benefits": [
+                "Qo'zg'algan va xavotirlangan bolalarni tinchlantirishga;",
+                "Sog'lom psixologik faollikni qo'llab-quvvatlashga;",
+                "Asab tizimining normal ishlashiga;",
+                "Gormonal funksiyalarni me'yorlashtirishga;",
+                "Charchoq va toliqishni kamaytirishga."
+            ],
+            "prod4-ing": "Suv, agava siropi, qora smorodina sharbati. Ekstraktlar: xmel, melissa, passiflora, apelsin guli va moychechak. Magniy, B6 vitamini.",
+            "prod4-dosage": "<strong>Qo'llash:</strong><br>• 3 yoshgacha: shifokor tavsiyasiga ko'ra.<br>• 3–5 yosh: 1 choy qoshiqdan kuniga 1–2 marta.<br>• 5 yoshdan boshlab: 2 choy qoshiqdan kuniga 1–2 marta.",
+
+            "prod5-benefits": [
+                "Tabiiy uyquga ketish va uyquni mustahkamlashga;",
+                "Tungi uyg'onishlar sonini kamaytirishga;",
+                "Qo'zg'alishni pasaytirish va tanani bo'shashtirishga;",
+                "Asab tizimining muvozanatli ishlashiga;",
+                "Gormonal funksiyalarni me'yorlashtirishga."
+            ],
+            "prod5-ing": "Suv, agava siropi, magniy glukonati. Ekstraktlar: melissa, jo'ka guli; L-triptofan, B6 vitamini.",
+            "prod5-dosage": "<strong>Qo'llash:</strong><br>• 3 yoshgacha: shifokor tavsiyasiga ko'ra.<br>• 3–5 yosh: uyqudan oldin 1–2 choy qoshiq.<br>• 5 yoshdan boshlab: uyqudan oldin 2–4 choy qoshiq.",
+
+            "part-badge": "Tavsiya etamiz",
+            "part-title": "Bizning boshqa hamkor saytlarimiz",
+            "part-sub": "Oila va farzandlar salomatligi uchun Shveytsariya texnologiyalari asosida yaratilgan maxsus brendlarimiz bilan tanishing:",
+            "lactil-tag": "Emizikli onalar uchun",
+            "lactil-desc": "Ona sutini ko'paytirish va laktatsiyani tabiiy rag'batlantirish uchun maxsus Shveytsariya formulasi. Tabiiy va xavfsiz yechim.",
+            "lactil-btn": "Lactil.uz saytiga o'tish",
+            "anti-tag": "Hazm va ko'ngil aynishi uchun",
+            "anti-desc": "Zanjabil asosidagi tabiiy preparat. Homiladorlik paytida ko'ngil aynishi, safar paytidagi bezovtalik va og'ir hazm uchun mukammal yechim.",
+            "anti-btn": "Antimetil.uz saytiga o'tish",
+
+            "rev-badge": "Sharhlar va Reytinglar",
+            "rev-main-title": "Foydalanuvchilar fikri",
+            "rev-main-sub": "Mahsulotlarimizdan foydalangan ota-onalar o'z taassurotlarini qoldiradilar",
+            "form-title": "O'z sharhingizni qoldiring",
+            "lbl-name": "Ismingiz",
+            "ph-name": "Masalan: Malika Rahimova",
+            "lbl-product": "Mahsulotni tanlang",
+            "opt-general": "Phyto Kids (Umumiy)",
+            "lbl-rating": "Bahoingiz",
+            "lbl-comment": "Fikr va taassurotlaringiz",
+            "ph-comment": "Farzandingizga qanday ta'sir qildi, yozib qoldiring...",
+            "submit-btn": "Sharh qoldirish",
+
+            "modal-title": "Buyurtma berish va Dorixona topish",
+            "modal-sub": "Eng yaqin dorixonani toping yoki operatorlarga qo'ng'iroq qiling:",
+            "bot-badge": "ENG TEZKOR USUL ⚡",
+            "bot-title": "💊 100+ ta dorixonadan topish (Telegram bot)",
+            "bot-desc": "Botda 'Phyto Kids' deb yozing va eng yaqin dorixonani bir soniyada toping!",
+            "modal-call": "Yoki operatorlarga qo'ng'iroq qiling:",
+            "close-btn": "Yopish",
+
+            "swiss-tag": "Shveytsariyada ishlab chiqarilgan",
+            "copyright": "© 2026 MedMark Uzbekistan. Barcha huquqlar himoyalangan."
+        },
+        ru: {
+            "nav-about": "Почему мы?",
+            "nav-products": "Продукты",
+            "nav-partners": "Партнеры",
+            "nav-reviews": "Отзывы",
+            "nav-order": "Заказать",
+            "header-desc": "Натуральные решения, созданные специально для наших детей.<br>Комплекс широкого спектра решений на основе натуральных трав и микроэлементов.",
+            "pill-1": "🌿 100% натуральный состав",
+            "pill-2": "🏆 Швейцарское качество",
+            "pill-3": "🛡️ Безопасно для детей",
+            "tk-1": "100% натуральный состав",
+            "tk-2": "Произведено в Швейцарии",
+            "tk-3": "Для здоровья детей",
+            "tk-4": "Натуральные травы и микроэлементы",
+            "tk-5": "5 продуктов — 5 решений",
+            "about-title": "Почему именно Phyto Kids?",
+            "about-sub": "Натуральный и безопасный выбор для ваших детей",
+            "card1-title": "Натуральный состав",
+            "card1-text": "Каждый продукт тщательно разработан на основе натуральных растительных экстрактов и микроэлементов.",
+            "card2-title": "Швейцарское качество",
+            "card2-text": "Продукция, производимая по швейцарским стандартам под известным брендом MedMark.",
+            "card3-title": "Безопасно для детей",
+            "card3-text": "Тщательно отобранный состав для здоровья детей с возрастной таблицей дозирования.",
+            
+            "prod1-badge": "Вкус груши",
+            "prod1-head": "СИЛЬНЫЙ ИММУНИТЕТ",
+            "prod2-badge": "Вкус апельсина",
+            "prod2-head": "ДЛЯ РОСТА",
+            "prod3-badge": "Вкус яблока",
+            "prod3-head": "ЛЕГКОЕ ПИЩЕВАРЕНИЕ",
+            "prod4-badge": "Вкус черной смородины",
+            "prod4-head": "СПОКОЙНЫЙ РЕБЕНОК",
+            "prod5-badge": "Вкус яблока",
+            "prod5-head": "КРЕПКИЙ СОН",
+
+            "lbl-benefits": "Польза:",
+            "lbl-ingredients": "Состав:",
+            "stock-txt": "В наличии",
+            "btn-order": "Заказать",
+
+            "prod1-benefits": [
+                "Укрепление иммунной системы ребенка;",
+                "Обеспечение микроэлементами и витаминами, необходимыми для обмена веществ;",
+                "Защита организма от окислительного стресса;",
+                "Поддержка процесса деления клеток;",
+                "Уменьшение усталости и утомления."
+            ],
+            "prod1-ing": "Очищенная вода, сироп агавы, органический экстракт ацеролы (17% витамина С), органический экстракт рейши (30% полисахаридов), витамин С, глюконат цинка.",
+            "prod1-dosage": "<strong>Применение:</strong><br>• До 3 лет: по рекомендации врача.<br>• 3–5 лет: по 1 чайной ложке 1–2 раза в день.<br>• С 5 лет: по 2 чайные ложки 1–2 раза в день.",
+
+            "prod2-benefits": [
+                "Здоровый рост и развитие ребенка;",
+                "Профилактика дефицита питательных веществ;",
+                "Улучшение зрения, укрепление волос и кожи;",
+                "Поддержка нервной, иммунной и сердечной систем;",
+                "Поддержание нормального психологического состояния."
+            ],
+            "prod2-ing": "Экстракты моркови, шпината, свеклы и кресс-салата; концентрат апельсина и абрикоса. Витамины: A, B1–B12, C, D3, E. Минералы: железо, магний, медь, цинк и др.",
+            "prod2-dosage": "<strong>Применение:</strong><br>• До 3 лет: по рекомендации врача.<br>• 3–5 лет: по 1 чайной ложке 1–2 раза в день.<br>• С 5 лет: по 2 чайные ложки 1–2 раза в день.",
+
+            "prod3-benefits": [
+                "Поддержка нормального пищеварения;",
+                "Уменьшение вздутия живота и дискомфорта;",
+                "Нормализация работы кишечника;",
+                "Стимуляция выработки пищеварительных ферментов."
+            ],
+            "prod3-ing": "Вода, сироп агавы, фосфат калия. Экстракты: анис, мелисса, тмин, фенхель и ромашка. Натуральный ароматизатор яблока.",
+            "prod3-dosage": "<strong>Применение:</strong><br>• До 3 лет: по рекомендации врача.<br>• 3–5 лет: по 1 чайной ложке 2 раза в день.<br>• С 5 лет: по 2 чайные ложки 2 раза в день.",
+
+            "prod4-benefits": [
+                "Успокоение возбужденных и тревожных детей;",
+                "Поддержка здоровой психологической активности;",
+                "Нормальная работа нервной системы;",
+                "Нормализация гормональных функций;",
+                "Снижение усталости и утомления."
+            ],
+            "prod4-ing": "Вода, сироп агавы, сок черной смородины. Экстракты: хмель, мелисса, пассифлора, цветки апельсина и ромашка. Магний, витамин B6.",
+            "prod4-dosage": "<strong>Применение:</strong><br>• До 3 лет: по рекомендации врача.<br>• 3–5 лет: по 1 чайной ложке 1–2 раза в день.<br>• С 5 лет: по 2 чайные ложки 1–2 раза в день.",
+
+            "prod5-benefits": [
+                "Естественное засыпание и укрепление сна;",
+                "Уменьшение количества ночных пробуждений;",
+                "Снижение возбудимости и расслабление тела;",
+                "Сбалансированная работа нервной системы;",
+                "Нормализация гормональных функций."
+            ],
+            "prod5-ing": "Вода, сироп агавы, глюконат магния. Экстракты: мелисса, цветки липы; L-триптофан, витамин B6.",
+            "prod5-dosage": "<strong>Применение:</strong><br>• До 3 лет: по рекомендации врача.<br>• 3–5 лет: 1–2 чайные ложки перед сном.<br>• С 5 лет: 2–4 чайные ложки перед сном.",
+
+            "part-badge": "Рекомендуем",
+            "part-title": "Наши другие партнерские сайты",
+            "part-sub": "Познакомьтесь с нашими специальными брендами, созданными на основе швейцарских технологий для здоровья семьи и детей:",
+            "lactil-tag": "Для кормящих мам",
+            "lactil-desc": "Специальная швейцарская формула для увеличения грудного молока и естественной стимуляции лактации. Натуральное и безопасное решение.",
+            "lactil-btn": "Перейти на сайт Lactil.uz",
+            "anti-tag": "Для пищеварения и от тошноты",
+            "anti-desc": "Натуральный препарат на основе имбиря. Идеальное решение при тошноте во время беременности, укачивании в поездках и тяжелом пищеварении.",
+            "anti-btn": "Перейти на сайт Antimetil.uz",
+
+            "rev-badge": "Отзывы и рейтинги",
+            "rev-main-title": "Мнения пользователей",
+            "rev-main-sub": "Родители, испробовавшие нашу продукцию, делятся своими впечатлениями",
+            "form-title": "Оставить свой отзыв",
+            "lbl-name": "Ваше имя",
+            "ph-name": "Например: Малика Рахимова",
+            "lbl-product": "Выберите продукт",
+            "opt-general": "Phyto Kids (Общий)",
+            "lbl-rating": "Ваша оценка",
+            "lbl-comment": "Ваш отзыв и впечатления",
+            "ph-comment": "Напишите, как продукт помог вашему ребенку...",
+            "submit-btn": "Оставить отзыв",
+
+            "modal-title": "Заказ и поиск аптек",
+            "modal-sub": "Найдите ближайшую аптеку или позвоните операторам:",
+            "bot-badge": "САМЫЙ БЫСТРЫЙ СПОСОБ ⚡",
+            "bot-title": "💊 Найти в 100+ аптеках (Telegram бот)",
+            "bot-desc": "Напишите 'Phyto Kids' в боте и найдите ближайшую аптеку за секунду!",
+            "modal-call": "Или позвоните операторам:",
+            "close-btn": "Закрыть",
+
+            "swiss-tag": "Произведено в Швейцарии",
+            "copyright": "© 2026 MedMark Uzbekistan. Все права защищены."
+        }
+    };
+
+    function setLang(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        document.getElementById('lang-uz').classList.toggle('active', lang === 'uz');
+        document.getElementById('lang-ru').classList.toggle('active', lang === 'ru');
+
+        const dict = translations[lang];
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (dict[key]) {
+                el.innerHTML = dict[key];
+            }
+        });
+
+        document.querySelectorAll('[data-i18n-html]').forEach(el => {
+            const key = el.getAttribute('data-i18n-html');
+            if (dict[key]) {
+                el.innerHTML = dict[key];
+            }
+        });
+
+        document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+            const key = el.getAttribute('data-i18n-ph');
+            if (dict[key]) {
+                el.placeholder = dict[key];
+            }
+        });
+
+        const prodKeys = ['prod1-benefits', 'prod2-benefits', 'prod3-benefits', 'prod4-benefits', 'prod5-benefits'];
+        prodKeys.forEach((pKey, idx) => {
+            const listEl = document.querySelectorAll('.benefit-list')[idx];
+            if (listEl && dict[pKey]) {
+                listEl.innerHTML = dict[pKey].map(item => `<li>${item}</li>`).join('');
+            }
+        });
+
+        renderReviews();
+    }
+
+    let selectedRating = 5;
+
+    function setRating(r) {
+        selectedRating = r;
+        document.getElementById('rev-rating-val').value = r;
+        updateStars(r);
+    }
+
+    function hoverRating(r) {
+        updateStars(r);
+    }
+
+    function resetHover() {
+        updateStars(selectedRating);
+    }
+
+    function updateStars(count) {
+        const stars = document.querySelectorAll('#star-picker span');
+        stars.forEach((s, idx) => {
+            if (idx < count) {
+                s.classList.add('active');
+            } else {
+                s.classList.remove('active');
+            }
+        });
+    }
+
+    /* ===== ОТЗЫВЫ: общее хранилище Netlify (видны всем посетителям) ===== */
+    const REVIEWS_API = '/api/reviews';
+    const OWN_KEYS = 'phyto_kids_my_review_keys';   // ключи удаления СВОИХ отзывов (только в этом браузере)
+    let reviewsCache = [];
+    let reviewsState = 'loading';   // loading | ready | error
+
+    function getMyKeys() {
+        try { return JSON.parse(localStorage.getItem(OWN_KEYS)) || {}; } catch (e) { return {}; }
+    }
+    function saveMyKeys(keys) {
+        try { localStorage.setItem(OWN_KEYS, JSON.stringify(keys)); } catch (e) {}
+    }
+
+    function fetchReviews() {
+        fetch(REVIEWS_API + '?t=' + Date.now())
+            .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+            .then(data => { reviewsCache = data.reviews || []; reviewsState = 'ready'; renderReviews(); })
+            .catch(err => { console.error(err); if (reviewsState !== 'ready') { reviewsState = 'error'; renderReviews(); } });
+    }
+
+    function formatReviewDate(ts) {
+        return new Date(ts * 1000).toLocaleDateString(currentLang === 'uz' ? 'uz-UZ' : 'ru-RU', { year: 'numeric', month: 'long', day: 'numeric' });
+    }
+
+    function renderReviews() {
+        const container = document.getElementById('reviews-container');
+        if (!container) return;
+        const reviews = reviewsCache;
+
+        const avgScoreEl = document.getElementById('avg-score');
+        const avgCountEl = document.getElementById('avg-count');
+        const avgStarsEl = document.getElementById('avg-stars');
+
+        if (reviews.length > 0) {
+            const sum = reviews.reduce((acc, r) => acc + Number(r.rating), 0);
+            const avg = (sum / reviews.length).toFixed(1);
+            avgScoreEl.textContent = avg;
+            avgCountEl.textContent = `(${reviews.length} ${currentLang === 'uz' ? 'ta sharh' : 'отзывов'})`;
+            avgStarsEl.textContent = '★'.repeat(Math.round(avg)) + '☆'.repeat(5 - Math.round(avg));
+        } else {
+            avgScoreEl.textContent = '5.0';
+            avgCountEl.textContent = currentLang === 'uz' ? '(0 ta sharh)' : '(0 отзывов)';
+            avgStarsEl.textContent = '★★★★★';
+        }
+
+        if (reviewsState === 'loading') {
+            container.innerHTML = `<div class="no-reviews-msg">${currentLang === 'uz' ? "Yuklanmoqda..." : "Загрузка отзывов..."}</div>`;
+            return;
+        }
+        if (reviewsState === 'error') {
+            container.innerHTML = `<div class="no-reviews-msg">${currentLang === 'uz' ? "Sharhlarni yuklab bo'lmadi. Keyinroq urinib ko'ring." : "Не удалось загрузить отзывы. Попробуйте позже."}</div>`;
+            return;
+        }
+        if (reviews.length === 0) {
+            container.innerHTML = `<div class="no-reviews-msg">${currentLang === 'uz' ? "Hozircha sharhlar yo'q. Birinchi bo'lib o'z fikringizni qoldiring!" : "Пока нет отзывов. Будьте первым, кто оставит свое мнение!"}</div>`;
+            return;
+        }
+
+        const myKeys = getMyKeys();
+        const delText = currentLang === 'uz' ? "O'chirish" : "Удалить";
+        container.innerHTML = reviews.map(rev => `
+            <div class="review-card">
+                <div class="review-top">
+                    <div>
+                        <div class="reviewer-name">${escapeHtml(rev.name)}</div>
+                        <span class="review-product-tag">${escapeHtml(rev.product)}</span>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="color: #ffa500; font-size: 0.95rem;">${'★'.repeat(rev.rating)}${'☆'.repeat(5 - rev.rating)}</div>
+                        <div class="review-date">${formatReviewDate(rev.created)}</div>
+                    </div>
+                </div>
+                <div class="review-comment">${escapeHtml(rev.comment)}</div>
+                ${myKeys[rev.id] ? `<button type="button" class="delete-review-btn" onclick="deleteReview('${rev.id}')">${delText}</button>` : ''}
+            </div>
+        `).join('');
+    }
+
+    function submitReview(e) {
+        e.preventDefault();
+        const name = document.getElementById('rev-name').value.trim().slice(0, 50);
+        const product = document.getElementById('rev-product').value;
+        const rating = Number(document.getElementById('rev-rating-val').value);
+        const comment = document.getElementById('rev-comment').value.trim().slice(0, 1000);
+        if (!name || !comment) return;
+
+        const btn = document.getElementById('submit-btn-txt');
+        btn.disabled = true;
+
+        fetch(REVIEWS_API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'add', name, product, rating, comment })
+        })
+        .then(r => r.json().then(d => { if (!r.ok) throw new Error(d.error || r.status); return d; }))
+        .then(data => {
+            const keys = getMyKeys();
+            keys[data.review.id] = data.deleteKey;   // секретный ключ знает только автор
+            saveMyKeys(keys);
+            document.getElementById('rev-name').value = '';
+            document.getElementById('rev-comment').value = '';
+            setRating(5);
+            fetchReviews();
+        })
+        .catch(err => {
+            console.error(err);
+            alert(currentLang === 'uz' ? "Yuborib bo'lmadi. Birozdan so'ng qayta urinib ko'ring." : "Не удалось отправить отзыв. Попробуйте чуть позже.");
+        })
+        .finally(() => { btn.disabled = false; });
+    }
+
+    function deleteReview(id) {
+        const keys = getMyKeys();
+        if (!keys[id]) return;
+        if (!confirm(currentLang === 'uz' ? "Sharhingizni o'chirasizmi?" : "Удалить ваш отзыв?")) return;
+        fetch(REVIEWS_API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'delete', id, key: keys[id] })
+        })
+        .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(() => { delete keys[id]; saveMyKeys(keys); fetchReviews(); })
+        .catch(err => {
+            console.error(err);
+            alert(currentLang === 'uz' ? "Faqat o'z sharhingizni o'chirishingiz mumkin." : "Можно удалить только свой отзыв.");
+        });
+    }
+
+    function escapeHtml(text) {
+        return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    }
+
+    setRating(5);
+    renderReviews();
+    fetchReviews();
+    setInterval(fetchReviews, 30000);   // раз в 30 секунд подтягиваем новые отзывы
+</script>
+</body>
+</html>
